@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bienvenido a PetStore</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class", // Although the request is for a light theme, we'll keep dark mode support in the config
+      theme: {
+        extend: {
+          colors: {
+            primary: "#3b82f6", // Blue-500 for the button
+            "background-light": "#f8fafc", // A very light gray (slate-50)
+            "background-dark": "#1e293b", // Slate 800
+          },
+          fontFamily: {
+            display: ["Poppins", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.75rem",
+          },
+        },
+      },
+    };
+  </script>
+<style>
+    body {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light font-display antialiased">
+<div class="relative flex flex-col h-screen min-h-[600px] p-6 sm:p-8 overflow-hidden">
+<header class="flex-shrink-0 text-center pt-8">
+<div class="inline-flex items-center justify-center bg-blue-100 p-4 rounded-full mb-4">
+<span class="material-icons text-primary" style="font-size: 36px;">pets</span>
+</div>
+<h1 class="text-3xl font-bold text-slate-900">Bienvenido a PetStore</h1>
+<p class="text-slate-600 mt-1">Gestión para proveedores</p>
+</header>
+<main class="flex-grow flex items-center justify-center my-6">
+<div class="w-full max-w-sm">
+<img alt="Ilustración de la fachada de una tienda de mascotas vibrante" class="w-full h-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHKh26WHV4jTbdo5t9cYtLVEGBVd6W6_Vw7BuvtpyGN1_-VEJCjQHZ6UmZ9P6NyhX1laOwdbr3hukljPAD5G1xKfra1xabp9mZ3WXpVKLQde8RYo0xAuwfqicBuM7ijn2NkmOh5FlQ2MzJvetUT7TWamOdNzbcCqLTr21QfsSUEd2-YJ42kqlQOGSM-QXKiOKj35-m_fSYjaCpNEHGNgkjAW1ObLK6CNWGvszkNDTbTOTlY1et8MD1S0dIDUVlzqqbk9q4a-tN0bNy"/>
+</div>
+</main>
+<footer class="flex-shrink-0 w-full max-w-md mx-auto pb-4">
+<a href="login.html">
+  <button class="w-full bg-primary text-white font-bold py-4 px-6 rounded-full shadow-lg shadow-primary/30 hover:bg-blue-600 focus:outline-none focus:ring-4 focus:ring-primary/50 transition-all duration-300 transform hover:-translate-y-1">
+    Ingresar
+  </button>
+</a>
+<div class="mt-6 space-y-2 text-center">
+    	<a href="dashboard.html" class="text-blue-600 hover:underline block">Dashboard</a>
+	<a href="GlobalDashboard.html" class="text-blue-600 hover:underline block">Global Dashboard</a>
+	<a href="crear-proveedor.html" class="text-blue-600 hover:underline block">Crear Proveedor</a>
+	<a href="actualizar-proveedor.html" class="text-blue-600 hover:underline block">Actualizar Proveedor</a>
+	<a href="eliminar-proveedor.html" class="text-red-600 hover:underline block">Eliminar Proveedor</a>
+</div>
+</footer>
+</body></html>

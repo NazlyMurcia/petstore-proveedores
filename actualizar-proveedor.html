@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Actualizar Proveedor - PetStore</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#3b82f6', // blue-500
+                            hover: '#2563eb'    // blue-600
+                        },
+                        "background-light": "#f8fafc", // slate-50
+                    },
+                    fontFamily: {
+                        display: ["Poppins", "sans-serif"],
+                    },
+                    borderRadius: {
+                        'lg': '0.75rem',
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .material-icons-outlined {
+            font-feature-settings: 'liga';
+        }
+        .form-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light">
+    <div class="min-h-screen flex flex-col items-center justify-center p-4">
+        <div class="w-full max-w-md mx-auto">
+            <header class="flex items-center justify-between mb-6">
+                <div class="flex items-center space-x-3">
+                    <img alt="PetStore Logo" class="h-10 w-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD8LUG6gYfummsZUChPA56mKPeYqJx3dFBN8rxHoZfBrZCpy8PxEC4nD5nWWfYjQzwirykV5xWqyEmTkZoytREyTo0f7qZgyNwZTYsc1i3Q8ClgBtC6bKPfQ-pu2YHRRM4GKjYB7fI99fRfBfrIqHyZW5znb-apfcl86HcMgmbLlsBnxkriZ6BislvSbplBshjgzkMx35TI7S4B7iwJzwr1Ljx5-5e5JsO0VQUC0e9wWHgPur09fHRejaNdk4w2A0YIlzYxlE6WkpG"/>
+                    <span class="text-xl font-bold text-slate-800">PetStore</span>
+                </div>
+
+                <a href="index.html"
+                   class="flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors">
+                    <span class="material-icons-outlined text-base">logout</span> Salir
+                </a>
+            </header>
+            <main>
+                <h1 class="text-2xl font-bold text-center text-slate-900 mb-6" id="main-title">Actualización de Proveedor</h1>
+
+                <div id="success-message" class="hidden bg-green-100 border border-green-400 text-green-700 px-6 py-4 rounded-xl shadow-lg" role="alert">
+                    <div class="flex items-center space-x-3">
+                        <span class="material-icons-outlined text-green-600 text-3xl">check_circle</span>
+                        <div class="font-bold text-lg">¡Actualización Exitosa!</div>
+                    </div>
+                    <p class="mt-2 text-sm">Los datos del proveedor han sido actualizados correctamente.</p>
+                    <div class="text-center mt-5 space-y-3">
+                        <a href="dashboard.html" class="block w-full bg-green-600 text-white font-bold py-2.5 rounded-lg hover:bg-green-700 transition">Ir al Dashboard</a>
+                        <a href="actualizar-proveedor.html" class="block w-full text-green-600 hover:text-green-800 font-medium">Actualizar otro proveedor</a>
+                    </div>
+                </div>
+
+                <div id="form-container" class="bg-white rounded-2xl shadow-lg p-6">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-2 gap-x-4 gap-y-6">
+                            <div class="col-span-2">
+                                <label class="block text-sm font-medium text-slate-700 mb-1" for="document-upload">Documento</label>
+                                <div class="relative">
+                                    <input class="sr-only" id="document-upload" type="file"/>
+                                    <label class="flex items-center justify-between w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-lg cursor-pointer hover:bg-slate-100 transition-colors" for="document-upload">
+                                        <span class="text-sm text-slate-500">Soporte de Actualización</span>
+                                        <span class="material-icons-outlined text-slate-500">attach_file</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1" for="contact-phone">Teléfono Contacto</label>
+                                <input class="w-full bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-slate-900 placeholder:text-slate-400 py-3" id="contact-phone" placeholder="3001234567" type="tel"/>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1" for="contact-name">Nombre Contacto</label>
+                                <input class="w-full bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-slate-900 placeholder:text-slate-400 py-3" id="contact-name" placeholder="John Doe" type="text"/>
+                            </div>
+                            <div class="col-span-2 sm:col-span-1">
+                                <label class="block text-sm font-medium text-slate-700 mb-1" for="product-catalog">Catálogo de Productos</label>
+                                <select class="form-select w-full bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-slate-900 py-3" id="product-catalog">
+                                    <option>Alimentos Secos</option>
+                                    <option>Juguetes y Accesorios</option>
+                                    <option>Productos de Higiene</option>
+                                </select>
+                            </div>
+                            <div class="col-span-2 sm:col-span-1">
+                                <label class="block text-sm font-medium text-slate-700 mb-1" for="price-list">Lista de precios</label>
+                                <select class="form-select w-full bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-slate-900 py-3" id="price-list">
+                                    <option>Lista General 2024</option>
+                                    <option>Lista Mayorista 2024</option>
+                                </select>
+                            </div>
+                            <div class="col-span-2">
+                                <label class="block text-sm font-medium text-slate-700 mb-1" for="email">Email</label>
+                                <input class="w-full bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-slate-900 placeholder:text-slate-400 py-3" id="email" placeholder="proveedor@email.com" type="email"/>
+                            </div>
+                            <div class="col-span-2 flex items-center space-x-3 mt-2">
+                                <input checked="" class="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary focus:ring-offset-white" id="credit-approved" type="checkbox"/>
+                                <label class="text-sm font-medium text-slate-700" for="credit-approved">Monto de Crédito Aprobado</label>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-6 space-y-4">
+                            <button class="w-full bg-primary text-white font-bold py-3 px-4 rounded-xl hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-white transition-colors duration-300 shadow-lg shadow-blue-500/30" type="button" onclick="showSuccessMessage()">
+                                Actualizar Proveedor
+                            </button>
+                            
+                            <a href="index.html" class="w-full flex justify-center text-center text-slate-500 hover:text-slate-700 font-medium py-3 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 transition-colors duration-300">
+                                Cancelar y Volver
+                            </a>
+                            
+                            <div class="text-center mt-4 space-y-2">
+                                <a href="crear-proveedor.html" class="text-blue-600 hover:underline block">
+                                    ¿Deseas crear un nuevo proveedor?
+                                </a>
+                                <a href="dashboard.html" class="text-blue-600 hover:underline block">
+                                    Ver Dashboard
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+<script>
+    function showSuccessMessage() {
+        // 1. Ocultar el contenedor del formulario
+        document.getElementById('form-container').classList.add('hidden');
+        
+        // 2. Ocultar el título principal
+        document.getElementById('main-title').classList.add('hidden');
+
+        // 3. Mostrar el mensaje de éxito
+        document.getElementById('success-message').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#0684f9",
+        "background-light": "#f5f7f8",
+        "background-dark": "#0f1923",
+      },
+      fontFamily: { "display": ["Manrope", "sans-serif"] },
+      borderRadius: { "DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px" },
+    },
+  },
+}
+</script>
+<style>
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-size: 24px;
+}
+body { min-height: max(884px, 100dvh); }
+</style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col">
+
+<!-- Top App Bar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+  <div class="flex size-12 shrink-0 items-center justify-center">
+    <span class="material-symbols-outlined text-slate-800 dark:text-slate-200">dashboard</span>
+  </div>
+  <h1 class="text-slate-900 dark:text-slate-50 text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Global Dashboard</h1>
+  <a href="index.html" class="flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors">
+    <span class="material-symbols-outlined text-base">logout</span> Salir
+  </a>
+</div>
+
+<!-- Main Content -->
+<main class="flex flex-col gap-4 p-4">
+
+<!-- Primary Metric Card -->
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-slate-800 p-6 shadow-sm">
+  <div class="flex items-center gap-2">
+    <span class="material-symbols-outlined text-slate-500 dark:text-slate-400 text-base">group</span>
+    <p class="text-slate-700 dark:text-slate-300 text-base font-medium leading-normal">Active Suppliers</p>
+  </div>
+  <p class="text-primary tracking-tight text-5xl font-bold leading-tight">152</p>
+</div>
+
+<!-- Secondary Metric Cards -->
+<div class="grid grid-cols-2 gap-4">
+  <div class="flex flex-col gap-2 rounded-xl bg-white dark:bg-slate-800 p-4 shadow-sm">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-slate-500 dark:text-slate-400 text-base">new_releases</span>
+      <p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal">New This Month</p>
+    </div>
+    <p class="text-slate-900 dark:text-slate-50 tracking-light text-3xl font-bold leading-tight">12</p>
+  </div>
+  <div class="flex flex-col gap-2 rounded-xl bg-white dark:bg-slate-800 p-4 shadow-sm">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-slate-500 dark:text-slate-400 text-base">person_remove</span>
+      <p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal">Deactivated</p>
+    </div>
+    <p class="text-slate-900 dark:text-slate-50 tracking-light text-3xl font-bold leading-tight">3</p>
+  </div>
+</div>
+
+<!-- Chart Card -->
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-slate-800 p-6 shadow-sm">
+  <div class="flex items-center gap-2">
+    <span class="material-symbols-outlined text-slate-500 dark:text-slate-400 text-base">category</span>
+    <p class="text-slate-700 dark:text-slate-300 text-base font-medium leading-normal">Supplier Categories</p>
+  </div>
+  <div class="flex items-center justify-around gap-4">
+    <div class="relative w-32 h-32">
+      <svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+        <circle class="stroke-slate-200 dark:stroke-slate-700" cx="18" cy="18" fill="none" r="15.9155" stroke-width="3"></circle>
+        <circle class="stroke-primary" cx="18" cy="18" fill="none" r="15.9155" stroke-dasharray="40, 100" stroke-linecap="round" stroke-width="3.2"></circle>
+        <circle class="stroke-sky-400" cx="18" cy="18" fill="none" r="15.9155" stroke-dasharray="25, 100" stroke-dashoffset="-40" stroke-linecap="round" stroke-width="3.2"></circle>
+        <circle class="stroke-teal-400" cx="18" cy="18" fill="none" r="15.9155" stroke-dasharray="20, 100" stroke-dashoffset="-65" stroke-linecap="round" stroke-width="3.2"></circle>
+        <circle class="stroke-slate-400" cx="18" cy="18" fill="none" r="15.9155" stroke-dasharray="15, 100" stroke-dashoffset="-85" stroke-linecap="round" stroke-width="3.2"></circle>
+      </svg>
+    </div>
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center gap-2"><div class="h-3 w-3 rounded-full bg-primary"></div><span class="text-slate-600 dark:text-slate-400 text-sm">Food</span></div>
+      <div class="flex items-center gap-2"><div class="h-3 w-3 rounded-full bg-sky-400"></div><span class="text-slate-600 dark:text-slate-400 text-sm">Toys</span></div>
+      <div class="flex items-center gap-2"><div class="h-3 w-3 rounded-full bg-teal-400"></div><span class="text-slate-600 dark:text-slate-400 text-sm">Health</span></div>
+      <div class="flex items-center gap-2"><div class="h-3 w-3 rounded-full bg-slate-400"></div><span class="text-slate-600 dark:text-slate-400 text-sm">Accessories</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Performance Cards -->
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-slate-800 p-6 shadow-sm">
+  <div class="flex items-center gap-2">
+    <span class="material-symbols-outlined text-slate-500 dark:text-slate-400 text-base">local_shipping</span>
+    <p class="text-slate-700 dark:text-slate-300 text-base font-semibold leading-snug">On-Time Delivery Rate</p>
+  </div>
+  <div class="flex flex-col gap-2">
+    <div class="flex gap-6 justify-between items-end">
+      <p class="text-slate-900 dark:text-slate-50 text-3xl font-bold leading-none">95%</p>
+      <p class="text-green-600 dark:text-green-500 text-sm font-medium leading-normal">Excellent</p>
+    </div>
+    <div class="rounded-full bg-slate-200 dark:bg-slate-700">
+      <div class="h-2 rounded-full bg-primary" style="width: 95%;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="flex flex-col gap-2 rounded-xl bg-white dark:bg-slate-800 p-6 shadow-sm">
+  <div class="flex items-center gap-2">
+    <span class="material-symbols-outlined text-slate-500 dark:text-slate-400 text-base">timer</span>
+    <p class="text-slate-700 dark:text-slate-300 text-base font-semibold leading-snug">Average Delivery Time</p>
+  </div>
+  <p class="text-slate-900 dark:text-slate-50 tracking-tight text-3xl font-bold leading-tight">3.5 Days</p>
+</div>
+
+<!-- Call to Action Button -->
+<div class="pt-4">
+  <button class="flex w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-12 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em]">
+    <span>View All Suppliers</span>
+    <span class="material-symbols-outlined">arrow_forward</span>
+  </button>
+</div>
+
+</main>
+</div>
+</body>
+</html>
+

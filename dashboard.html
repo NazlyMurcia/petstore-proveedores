@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard de Proveedores</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#339cff",
+        "background-light": "#F8FAFC",
+        "background-dark": "#0A0E13",
+        "card-light": "#FFFFFF",
+        "card-dark": "#161B22",
+        "text-light-primary": "#0c151d",
+        "text-dark-primary": "#E6EDF3",
+        "text-light-secondary": "#64748B",
+        "text-dark-secondary": "#8D96A0",
+        "status-green": "#16A34A",
+        "status-red": "#DC2626",
+        "status-blue": "#3B82F6",
+        "border-light": "#E2E8F0",
+        "border-dark": "#30363D"
+      },
+      fontFamily: {
+        "display": ["Manrope", "sans-serif"]
+      },
+      borderRadius: {"DEFAULT": "0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"}
+    },
+  },
+}
+</script>
+<style>
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 300,
+  'GRAD' 0,
+  'opsz' 24
+}
+body { min-height: max(884px, 100dvh); }
+</style>
+</head>
+<body class="font-display bg-background-light text-text-light-primary">
+
+<div class="relative flex flex-col min-h-screen w-full">
+
+<!-- Header -->
+<header class="sticky top-0 z-20 border-b border-border-light bg-background-light p-4 flex items-center justify-between">
+<h2 class="text-lg font-bold text-text-light-primary">Dashboard Proveedor</h2>
+<a href="login.html" class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90">Salir</a>
+</header>
+
+<div class="flex flex-col gap-6 p-4">
+
+  <!-- Botones principales -->
+  <div class="flex flex-wrap gap-2">
+    <a class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90" href="index.html">Inicio</a>
+    <a class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90" href="crear-proveedor.html">Crear Proveedor</a>
+    <a class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90" href="actualizar-proveedor.html">Actualizar Proveedor</a>
+    <a class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90" href="eliminar-proveedor.html">Eliminar Proveedor</a>
+  </div>
+
+  <!-- Buscador -->
+  <div class="relative w-full">
+    <input class="form-input w-full rounded-lg border border-border-light bg-card-light p-4 pl-12 text-base placeholder:text-text-light-secondary focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="Ingresar documento del proveedor" type="text"/>
+    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+      <span class="material-symbols-outlined text-text-light-secondary">search</span>
+    </div>
+    <button class="absolute inset-y-2 right-2 flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90">Buscar</button>
+  </div>
+
+  <!-- Nombre del proveedor y ubicación -->
+  <div class="flex flex-col gap-1 bg-card-light rounded-xl p-5 border border-border-light shadow-sm">
+    <h3 class="text-text-light-primary text-2xl font-bold tracking-tight">Mascotas Felices S.A.</h3>
+    <p class="text-text-light-secondary text-base">Documento: 900.123.456-7</p>
+    <p class="text-text-light-secondary text-base">Ubicación: Av. Siempre Viva 742, Bogotá, Colombia</p>
+  </div>
+
+  <!-- Tarjeta general de métricas -->
+  <div class="grid grid-cols-2 gap-4">
+    <div class="flex flex-col gap-2 rounded-xl p-4 bg-card-light border border-border-light shadow-sm">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary">inventory_2</span>
+        <p class="text-text-light-secondary text-sm font-medium">Volumen Pedidos</p>
+      </div>
+      <p class="text-text-light-primary text-3xl font-bold">1,240</p>
+    </div>
+    <div class="flex flex-col gap-2 rounded-xl p-4 bg-card-light border border-border-light shadow-sm">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-text-light-secondary">payments</span>
+        <p class="text-text-light-secondary text-sm font-medium">Monto Facturado</p>
+      </div>
+      <p class="text-text-light-primary text-3xl font-bold">$150K</p>
+    </div>
+    <div class="flex flex-col gap-2 rounded-xl p-4 bg-card-light border border-border-light col-span-2 shadow-sm">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-text-light-secondary">local_shipping</span>
+        <p class="text-text-light-secondary text-sm font-medium">Tiempo de Entrega Prom.</p>
+      </div>
+      <p class="text-text-light-primary text-3xl font-bold">5 días</p>
+    </div>
+  </div>
+
+  <!-- Productos principales -->
+  <div class="flex flex-col gap-4 bg-card-light rounded-xl p-5 border border-border-light shadow-sm">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-text-light-secondary">star</span>
+      <p class="text-text-light-primary font-semibold">Productos Principales</p>
+    </div>
+    <div class="flex flex-col gap-3">
+      <div class="w-full">
+        <p class="text-sm text-text-light-secondary mb-1">Concentrado SuperCan</p>
+        <div class="w-full bg-slate-200 rounded-full h-2.5">
+          <div class="bg-primary h-2.5 rounded-full" style="width: 85%"></div>
+        </div>
+      </div>
+      <div class="w-full">
+        <p class="text-sm text-text-light-secondary mb-1">Arena para Gatos Premium</p>
+        <div class="w-full bg-slate-200 rounded-full h-2.5">
+          <div class="bg-primary h-2.5 rounded-full" style="width: 65%"></div>
+        </div>
+      </div>
+      <div class="w-full">
+        <p class="text-sm text-text-light-secondary mb-1">Juguetes Masticables</p>
+        <div class="w-full bg-slate-200 rounded-full h-2.5">
+          <div class="bg-primary h-2.5 rounded-full" style="width: 40%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alertas / Temporizador -->
+  <div class="flex flex-col gap-4 bg-card-light rounded-xl p-5 border border-border-light shadow-sm">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-status-blue">campaign</span>
+      <p class="text-text-light-primary font-semibold">Alertas de Vencimiento</p>
+    </div>
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between">
+        <p class="text-text-light-secondary text-sm">Certificado de calidad vence en 15 días</p>
+        <span class="inline-flex items-center rounded-full bg-status-blue/10 px-3 py-1 text-sm font-bold text-status-blue">15 días</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <p class="text-text-light-secondary text-sm">Seguro de responsabilidad vence en 30 días</p>
+        <span class="inline-flex items-center rounded-full bg-status-blue/10 px-3 py-1 text-sm font-bold text-status-blue">30 días</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+</body>
+</html>
